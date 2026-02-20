@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoProject - Чистая Планета</title>
+
+    <style>
+        /* --- 1. Общие стили и сброс (Reset) --- */
+        :root {
+            --color-primary: #4CAF50; /* Насыщенный зеленый */
+            --color-secondary: #8BC34A; /* Светлый зеленый */
+            --color-dark: #333; /* Темный текст */
+            --color-light: #f9f9f9; /* Светлый фон */
+            --color-white: #ffffff;
+            --font-main: 'Arial', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-dark);
+            background-color: var(--color-light);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* --- 2. Шапка (Header) и Навигация --- */
+        header {
+            background-color: var(--color-white);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--color-dark);
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: var(--color-primary);
+        }
+
+        /* --- 3. Геройский блок (Hero Section) --- */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), url('https://via.placeholder.com/1500x600/E8F5E9/4CAF50?text=Eco+Image') center/cover no-repeat;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: var(--color-dark);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* --- 4. Секции Контента --- */
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--color-white);
+        }
+
+        h2 {
+            font-size: 2em;
+            color: var(--color-dark);
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 3px;
+            background-color: var(--color-primary);
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            padding: 30px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            transition: box-shadow 0.3s;
+            flex: 1;
+            min-width: 250px;
+            text-align: left;
+        }
+
+        .feature-box:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-box h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        /* --- 5. Футер (Footer) --- */
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        /* --- 6. Интерактивные элементы (JS/CSS) --- */
+        .toggle-theme-btn {
+            background: none;
+            border: none;
+            color: var(--color-dark);
+            font-size: 1.5em;
+            cursor: pointer;
+            margin-left: 20px;
+            transition: color 0.3s;
+        }
+
+        .toggle-theme-btn:hover {
+            color: var(--color-primary);
+        }
+
+        /* Стиль для Темной темы */
+        body.dark-theme {
+            background-color: #2c2c2c;
+            color: var(--color-light);
+        }
+
+        body.dark-theme .logo, 
+        body.dark-theme .nav-links li a {
+            color: var(--color-light);
+        }
+
+        body.dark-theme .nav-links li a:hover {
+            color: var(--color-secondary);
+        }
+
+        body.dark-theme header {
+            background-color: #383838;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-theme .hero {
+            background: linear-gradient(rgba(44, 44, 44, 0.9), rgba(44, 44, 44, 0.9)), url('https://via.placeholder.com/1500x600/1B5E20/8BC34A?text=Eco+Image') center/cover no-repeat;
+        }
+        
+        body.dark-theme h2,
+        body.dark-theme h2::after,
+        body.dark-theme .feature-box h3,
+        body.dark-theme .hero p {
+            color: var(--color-light);
+        }
+
+        body.dark-theme section:nth-child(even) {
+            background-color: #383838;
+        }
+        
+        body.dark-theme .feature-box {
+            border-color: #444;
+            background-color: #383838;
+        }
+
+        body.dark-theme footer {
+            background-color: #1a1a1a;
+        }
+
+        /* --- 7. Медиа-запросы (Адаптивность) --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* В реальном проекте тут нужно меню-бургер */
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .features {
+                flex-direction: column;
+            }
+            
+            nav {
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">🌱 EcoProject</a>
+                <ul class="nav-links">
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#projects">Проекты</a></li>
+                    <li><a href="#join">Присоединиться</a></li>
+                </ul>
+                <button class="toggle-theme-btn" aria-label="Переключить тему">
+                    🌙 </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Будущее, которое мы строим. Чистое будущее.</h1>
+                <p>Наша миссия — минималистичный подход к максимальному влиянию. Мы используем чистые технологии и прозрачные процессы для защиты планеты.</p>
+                <a href="#join" class="cta-button">Узнать, как помочь</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2>О нашем подходе</h2>
+                <div class="features">
+                    <div class="feature-box">
+                        <h3>Прозрачность</h3>
+                        <p>Все отчеты о финансировании и результатах проектов доступны публично. Мы верим в чистые данные.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Минимализм</h3>
+                        <p>Мы сокращаем потребление ресурсов в своей деятельности, показывая пример: меньше отходов, больше эффективности.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Устойчивость</h3>
+                        <p>Наши решения направлены на долгосрочную перспективу, гарантируя положительный эффект для будущих поколений.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <div class="container">
+                <h2>Наши ключевые инициативы</h2>
+                <div class="features">
+                    <div class="feature-box">
+                        <h3>Городские сады</h3>
+                        <p>Превращаем заброшенные участки в оазисы свежести и биоразнообразия. Программа "Зеленый квартал".</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Чистый Водоем</h3>
+                        <p>Мониторинг и очистка малых рек и озер. Используем только безопасные, природные методы фильтрации.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3>Образование</h3>
+                        <p>Проводим онлайн-семинары о принципах Zero Waste и минималистичном образе жизни для всех желающих.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="join">
+            <div class="container">
+                <h2>Присоединяйтесь к нам</h2>
+                <p>Каждое действие имеет значение. Станьте волонтером или поддержите наш фонд, чтобы сделать мир чище уже сегодня.</p>
+                <button class="cta-button" onclick="alert('Спасибо за ваш интерес! Мы свяжемся с вами в ближайшее время.')">Стать Волонтером</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 EcoProject. Чистый код, чистая планета.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- JavaScript для интерактивности ---
+
+        // 1. Плавный скроллинг по клику на якорные ссылки
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // Отменяем стандартное действие перехода
+                e.preventDefault();
+
+                // Получаем элемент, к которому нужно прокрутить
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                // Если элемент найден, прокручиваем к нему плавно
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 2. Переключение светлой/темной темы
+        const themeButton = document.querySelector('.toggle-theme-btn');
+        const body = document.body;
+
+        // Функция для установки темы
+        function setTheme(isDark) {
+            if (isDark) {
+                body.classList.add('dark-theme');
+                themeButton.innerHTML = '☀️'; // Иконка Солнца для светлой темы
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.remove('dark-theme');
+                themeButton.innerHTML = '🌙'; // Иконка Луны для темной темы
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Загрузка темы при старте
+        document.addEventListener('DOMContentLoaded', () => {
+            // Проверяем, есть ли сохраненная тема, или используем предпочтение системы
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (savedTheme === null && prefersDark)) {
+                setTheme(true);
+            } else {
+                setTheme(false);
+            }
+        });
+
+        // Обработчик клика по кнопке
+        themeButton.addEventListener('click', () => {
+            const isDark = body.classList.contains('dark-theme');
+            setTheme(!isDark);
+        });
+    </script>
+</body>
+</html>

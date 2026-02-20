@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova - Запуск Будущего</title>
+
+    <style>
+        /* --- 1. Общие стили и переменные --- */
+        :root {
+            --color-primary: #00bcd4; /* Яркий Циан (Акцент) */
+            --color-secondary: #ff4081; /* Фуксия (Второй Акцент/CTA) */
+            --color-dark-bg: #1e1e2f; /* Глубокий Темный Фон */
+            --color-mid-bg: #2b2b40; /* Средний Темный Фон */
+            --color-light-text: #f0f0f0; /* Светлый Текст */
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --border-radius-lg: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-light-text);
+            background-color: var(--color-dark-bg);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- 2. Шапка (Header) и Навигация --- */
+        header {
+            background-color: var(--color-dark-bg);
+            padding: 20px 0;
+            border-bottom: 1px solid var(--color-mid-bg);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--color-light-text);
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: var(--color-primary);
+        }
+
+        /* --- 3. Геройский блок (Hero Section) --- */
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(0, 188, 212, 0.1), transparent 50%);
+        }
+
+        .hero-content h1 {
+            font-size: 4em;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .hero-content h1 span {
+            color: var(--color-primary);
+        }
+
+        .hero-content p {
+            font-size: 1.3em;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Кнопка CTA с акцентом */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--color-secondary), var(--color-primary));
+            color: var(--color-dark-bg);
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: var(--border-radius-lg);
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 64, 129, 0.6);
+        }
+
+        /* --- 4. Секции Контента --- */
+        section {
+            padding: 80px 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: var(--color-mid-bg);
+        }
+
+        h2 {
+            font-size: 3em;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--color-primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-box {
+            background-color: var(--color-mid-bg);
+            padding: 30px;
+            border-radius: var(--border-radius-lg);
+            border-left: 5px solid var(--color-primary);
+            transition: background-color 0.3s, border-left-color 0.3s;
+            text-align: left;
+        }
+        
+        section:nth-child(even) .feature-box {
+            background-color: var(--color-dark-bg);
+            border-left: 5px solid var(--color-secondary);
+        }
+
+        .feature-box h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        /* --- Секция "О нас" (Stats) --- */
+        .stats {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .stat-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+        }
+
+        .stat-item h4 {
+            font-size: 3em;
+            color: var(--color-secondary);
+            font-weight: 700;
+        }
+
+        .stat-item p {
+            font-size: 1.1em;
+            color: #aaa;
+        }
+
+        /* --- 5. Футер (Footer) --- */
+        footer {
+            background-color: #111;
+            color: #999;
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--color-mid-bg);
+        }
+        
+        /* --- 6. Медиа-запросы (Адаптивность) --- */
+        @media (max-width: 900px) {
+            .hero-content h1 {
+                font-size: 3em;
+            }
+            .nav-links {
+                display: none; /* Упрощаем для мобильных */
+            }
+            .stat-grid {
+                flex-direction: column;
+            }
+            .stat-item {
+                margin-bottom: 30px;
+            }
+        }
+        @media (max-width: 500px) {
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Tech<span>Nova</span></a>
+                <ul class="nav-links">
+                    <li><a href="#features">Функции</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#pricing">Тарифы</a></li>
+                </ul>
+                <a href="#join" class="cta-button cta-small">Начать</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <h1>Масштабируйте <span>Будущее</span> с TechNova</h1>
+                <p>Наша платформа использует передовой ИИ для оптимизации ваших бизнес-процессов на 90%. Забудьте о рутине, фокусируйтесь на росте.</p>
+                <button class="cta-button" onclick="handleCtaClick('hero')">
+                    Попробовать бесплатно 7 дней →
+                </button>
+            </div>
+        </section>
+
+        <section id="features">
+            <div class="container">
+                <h2>Основные функции, которые изменят игру</h2>
+                <div class="features-grid">
+                    <div class="feature-box">
+                        <h3 style="color: var(--color-primary);">🚀 Гипер-скорость</h3>
+                        <p>Мгновенная обработка данных благодаря нашим квантовым алгоритмам. Задержки — это прошлое.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3 style="color: var(--color-primary);">🧠 Адаптивный ИИ</h3>
+                        <p>Система учится на ваших паттернах и автоматически настраивается. Персонализация на новом уровне.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3 style="color: var(--color-primary);">🛡️ Безопасность (Tier 1)</h3>
+                        <p>Шифрование военного уровня и распределенное хранилище гарантируют полную защиту ваших данных.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h3 style="color: var(--color-primary);">🔗 Бесшовная интеграция</h3>
+                        <p>Легко подключается к вашим существующим CRM, ERP и другим системам через наше открытое API.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="stats">
+            <div class="container">
+                <h2>Нам доверяют лидеры индустрии</h2>
+                <div class="stat-grid">
+                    <div class="stat-item">
+                        <h4>10K+</h4>
+                        <p>Активных пользователей</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>99.9%</h4>
+                        <p>Время безотказной работы (Uptime)</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>4.9/5</h4>
+                        <p>Средний рейтинг в AppStore</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="pricing">
+            <div class="container" style="text-align: center;">
+                <h2>Выберите свой план</h2>
+                <div class="features-grid">
+                    <div class="feature-box" style="border: 1px solid #333; border-left: 5px solid #888;">
+                        <h3>Базовый</h3>
+                        <h4 style="font-size: 2em; color: var(--color-light-text); margin: 10px 0;">$49 / мес.</h4>
+                        <p>✓ 1000 запросов в ИИ</p>
+                        <p>✓ Стандартная поддержка</p>
+                        <p>✓ Базовая аналитика</p>
+                        <button class="cta-button" style="background: var(--color-mid-bg); color: var(--color-light-text); box-shadow: none; margin-top: 20px;" onclick="handleCtaClick('basic')">Выбрать</button>
+                    </div>
+                    <div class="feature-box" style="background-color: var(--color-dark-bg); border: 2px solid var(--color-primary); transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 188, 212, 0.5);">
+                        <span style="display: block; color: var(--color-secondary); font-weight: bold; margin-bottom: 5px;">Популярный</span>
+                        <h3 style="color: var(--color-secondary);">Профессионал</h3>
+                        <h4 style="font-size: 2.5em; color: var(--color-light-text); margin: 10px 0;">$99 / мес.</h4>
+                        <p>✓ **Безлимитные** запросы</p>
+                        <p>✓ Приоритетная поддержка</p>
+                        <p>✓ Расширенная аналитика</p>
+                        <button class="cta-button" onclick="handleCtaClick('pro')" style="margin-top: 20px;">Начать сейчас</button>
+                    </div>
+                    <div class="feature-box" style="border: 1px solid #333; border-left: 5px solid #888;">
+                        <h3>Премиум</h3>
+                        <h4 style="font-size: 2em; color: var(--color-light-text); margin: 10px 0;">$249 / мес.</h4>
+                        <p>✓ Все из Про</p>
+                        <p>✓ Персональный менеджер</p>
+                        <p>✓ Кастомизация ИИ-моделей</p>
+                        <button class="cta-button" style="background: var(--color-mid-bg); color: var(--color-light-text); box-shadow: none; margin-top: 20px;" onclick="handleCtaClick('premium')">Запросить демо</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="join" style="padding: 100px 0; text-align: center; background-color: var(--color-dark-bg);">
+            <div class="container">
+                <h2 style="color: var(--color-light-text);">Готовы изменить свой бизнес?</h2>
+                <p style="font-size: 1.2em; margin-bottom: 40px; color: #aaa;">Присоединяйтесь к тысячам компаний, которые уже используют мощь TechNova.</p>
+                <button class="cta-button" onclick="handleCtaClick('final')" style="font-size: 1.2em; padding: 18px 50px;">
+                    Начать 7-дневный тест →
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TechNova. Все права защищены. | Политика конфиденциальности.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- JavaScript для интерактивности и конверсии ---
+
+        // 1. Плавный скроллинг
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 2. Обработчик клика CTA (имитация отправки формы/отслеживания конверсии)
+        function handleCtaClick(source) {
+            console.log(`Конверсия: Клик по CTA из секции: ${source}`);
+            alert(`Спасибо за ваш интерес! Выбран план "${source}". Начинаем регистрацию!`);
+            
+            // В реальном проекте здесь будет отправка данных в аналитику (Google Analytics, Yandex Metrica и т.д.)
+            // и перенаправление на страницу регистрации.
+        }
+    </script>
+</body>
+</html>

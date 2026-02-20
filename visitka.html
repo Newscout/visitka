@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORD - Профессиональный Минимализм</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* ======================================================= */
+        /* CSS СТИЛИ */
+        /* ======================================================= */
+
+        :root {
+            /* Палитра */
+            --color-bg-dark: #0a0a0a;
+            --color-surface: #1a1a1a;
+            --color-text-light: #f0f0f0;
+            --color-accent: #00bcd4; 
+            --color-accent-hover: #00e5ff;
+            --color-block-bg: rgba(26, 26, 26, 0.85);
+            --shadow-soft: 0 8px 25px rgba(0, 0, 0, 0.7);
+            --shadow-card: 0 4px 15px rgba(0, 0, 0, 0.4);
+            
+            /* Стилизация */
+            --border-radius-large: 12px;
+        }
+
+        /* Общие стили и сброс */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        strong, b {
+            font-weight: 900 !important;
+            color: var(--color-accent);
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: color 0.3s, border-bottom 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-accent-hover);
+        }
+
+        h2 {
+            font-size: 2.8em;
+            margin-bottom: 0.8rem;
+            font-weight: 800; 
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-accent-hover);
+        }
+        
+        h3 {
+             font-size: 1.6em;
+             margin-bottom: 0.7rem;
+             font-weight: 700;
+             color: var(--color-text-light);
+        }
+        
+        p {
+            font-weight: 300;
+        }
+
+        /* ================== Header ================== */
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 4rem;
+            background-color: rgba(10, 10, 10, 0.95); 
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 0.25em;
+            color: var(--color-text-light);
+        }
+
+        .nav a {
+            margin-left: 2.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .nav a:hover {
+            color: var(--color-accent);
+            border-bottom: 2px solid var(--color-accent);
+        }
+
+        /* ================== Блоки (Section) ================== */
+
+        .block {
+            min-height: 100vh;
+            width: 100%;
+            padding: 7rem 5%;
+            margin-bottom: 3rem;
+            background-color: var(--color-block-bg);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .block-about {
+            border-radius: 0 0 var(--border-radius-large) var(--border-radius-large); 
+            padding-top: 10rem;
+        }
+        .block-contacts {
+            min-height: 60vh;
+            border-radius: var(--border-radius-large) var(--border-radius-large) 0 0; 
+            margin-bottom: 0;
+        }
+
+        /* ================== Блок "Обо мне" ================== */
+
+        .block-about .content {
+            max-width: 900px;
+            padding: 2rem;
+        }
+        
+        .block-about p {
+            font-size: 1.3em;
+            font-weight: 300;
+        }
+
+        .icon-main {
+            font-size: 4em;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ================== Блок "Услуги" ================== */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .service-card {
+            background-color: var(--color-surface);
+            padding: 2.5rem;
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.3);
+            background-color: #252525;
+        }
+
+        .icon-card {
+            font-size: 3em;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card p {
+            font-weight: 300;
+            font-size: 1.1em;
+        }
+
+        /* ================== Блок "Отзывы" ================== */
+        .block-testimonials {
+            padding-bottom: 8rem;
+        }
+
+        .testimonial-carousel {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+
+        .testimonial-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .testimonial-item {
+            flex: 0 0 100%; /* Каждый отзыв занимает 100% ширины */
+            padding: 2.5rem;
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin: 0 15px; /* Небольшой отступ между элементами в карусели */
+        }
+        
+        .testimonial-item p {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 1.1em;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            font-size: 1.2em;
+        }
+
+        .testimonial-author i {
+            font-size: 2.5em;
+            color: var(--color-accent);
+        }
+
+        .carousel-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--color-text-light);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1.5em;
+            z-index: 10;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .carousel-button:hover {
+            background-color: rgba(0, 188, 212, 0.7); /* Акцентный цвет при наведении */
+        }
+
+        .carousel-button.prev {
+            left: -50px; /* Вынесено за пределы основной ширины */
+        }
+
+        .carousel-button.next {
+            right: -50px; /* Вынесено за пределы основной ширины */
+        }
+
+        /* ================== Блок "Наши работы" ================== */
+        .block-portfolio {
+            padding-bottom: 8rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .portfolio-item {
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            text-align: left;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 188, 212, 0.3);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.4em;
+            color: var(--color-accent-hover);
+        }
+
+        .portfolio-content p {
+            font-size: 1em;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-content a {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-weight: 500;
+            border-bottom: 1px solid var(--color-accent);
+            padding-bottom: 2px;
+        }
+        
+        .portfolio-content a:hover {
+            color: var(--color-accent-hover);
+            border-bottom-color: var(--color-accent-hover);
+        }
+
+
+        /* ================== Блок "Контакты" ================== */
+
+        .contacts-list {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.3em;
+        }
+
+        .icon-contact {
+            font-size: 1.8em;
+            color: var(--color-accent);
+        }
+
+        /* ================== Адаптивность ================== */
+        @media (max-width: 992px) {
+            .carousel-button.prev { left: 10px; }
+            .carousel-button.next { right: 10px; }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem 1.5rem;
+            }
+            .logo {
+                font-size: 1.6rem;
+                letter-spacing: 0.2em;
+            }
+            .nav {
+                display: none;
+            }
+
+            h2 {
+                font-size: 2.2em;
+                letter-spacing: 0.05em;
+            }
+            
+            h3 {
+                font-size: 1.4em;
+            }
+
+            .block {
+                padding: 4rem 1.5rem;
+                min-height: auto;
+            }
+
+            .block-about {
+                padding-top: 6rem;
+            }
+            
+            .block-about p {
+                font-size: 1.1em;
+            }
+
+            .services-grid, .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-item {
+                margin: 0; /* Убираем отступы между элементами карусели на мобильных */
+            }
+
+            .carousel-button.prev, .carousel-button.next {
+                padding: 8px 12px;
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">NORD</div>
+        <nav class="nav">
+            <a href="#about">Обо мне</a>
+            <a href="#services">Услуги</a>
+            <a href="#testimonials">Отзывы</a>
+            <a href="#portfolio">Работы</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <section id="about" class="block block-about">
+        <i class="fas fa-star icon-main"></i>
+        <div class="content">
+            <h2>Обо мне</h2>
+            <p>Я — <h1>Профессиональный Веб-Дизайнер</h1> и <h1>Разработчик</h1>. Специализируюсь на создании чистых, функциональных и интуитивно понятных пользовательских интерфейсов. Мой стиль работы — это строгий <h1>минимализм</h1>, где каждая деталь служит конкретной цели, обеспечивая высокую читаемость и производительность. Я гарантирую индивидуальный подход и строгое соблюдение дедлайнов.</p>
+        </div>
+    </section>
+
+    <section id="services" class="block block-services">
+        <h2>Услуги</h2>
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <i class="fas fa-code icon-card"></i>
+                <h3>Web-Разработка</h3>
+                <p>Разработка <h1>Лёгких Сайтов-Визиток</h1> и целевых страниц (Landing Pages) под ключ, используя чистый HTML/CSS/JS.</p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-drafting-compass icon-card"></i>
+                <h3>UX/UI Дизайн</h3>
+                <p>Проектирование <h1>UX/UI</h1> интерфейсов с упором на <h1>минимализм</h1>, пользовательский опыт и адаптивность (Mobile First).</p>
+            </div>
+
+            <div class="service-card">
+                <i class="fas fa-tachometer-alt icon-card"></i>
+                <h3>Оптимизация</h3>
+                <p>Аудит, <h1>Оптимизация</h1> и <h1>Рефакторинг</h1> существующего кода и дизайна для повышения скорости загрузки <h1>(Web Vitals)</h1> и SEO.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="testimonials" class="block block-testimonials">
+        <h2>Отзывы</h2>
+        <div class="testimonial-carousel">
+            <div class="testimonial-wrapper">
+                <div class="testimonial-item">
+                    <p>"NORD превзошёл все мои ожидания\! Создал невероятно чистый и функциональный сайт-визитку. Работа была выполнена в срок и с полным пониманием моих потребностей. Очень рекомендую\!"</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Анна Смирнова, Предприниматель</span>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <p>"Очень доволен сотрудничеством. NORD показал себя как настоящий профессионал. Сайт получился стильным, быстрым и адаптивным. Большое спасибо за отличную работу\!"</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Иван Петров, Фрилансер</span>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <p>"Впечатлён вниманием к деталям и скоростью выполнения проекта. Дизайн интуитивно понятен, а акцент на минимализм действительно работает. Обязательно обращусь снова."</p>
+                    <div class="testimonial-author">
+                        <i class="fas fa-user-circle"></i>
+                        <span>Елена Козлова, Директор по маркетингу</span>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-button prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-button next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section id="portfolio" class="block block-portfolio">
+        <h2>Наши работы</h2>
+        <div class="portfolio-grid">
+            
+            <div class="portfolio-item">
+                <img src="https://picsum.photos/id/1015/600/400" alt="Проект Веб-сайт 'Эко Проект'">
+                <div class="portfolio-content">
+                    <h3>Эко Проект - Сайт-визитка</h3>
+                    <p>Разработка минималистичного сайта для экологического проекта с акцентом на чистоту дизайна и удобство пользователя.</p>
+                    <a href="eco.html" target="_blank">Посмотреть проект <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://picsum.photos/id/1043/600/400" alt="Лендинг для Технологического Стартапа">
+                <div class="portfolio-content">
+                    <h3>Техно Стартап - Landing Page</h3>
+                    <p>Современный одностраничный сайт для запуска технологического стартапа. Высокая конверсия и привлекательный дизайн.</p>
+                    <a href="technology.html" target="_blank">Посмотреть проект <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contacts" class="block block-contacts">
+        <h2>Связь</h2>
+        <div class="contacts-list">
+            
+            <div class="contact-item">
+                <i class="fas fa-envelope icon-contact"></i>
+                <a href="mailto:email@nord.com">email@nord.com</a>
+            </div>
+
+            <div class="contact-item">
+                <i class="fab fa-telegram-plane icon-contact"></i>
+                <a href="https://t.me/nord_contact" target="_blank">@nord_contact (Telegram)</a>
+            </div>
+            
+            <div class="contact-item">
+                <i class="fab fa-linkedin icon-contact"></i>
+                <a href="#" target="_blank">linkedin.com/in/nord</a>
+            </div>
+
+        </div>
+    </section>
+    
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Карусель отзывов
+        const carouselWrapper = document.querySelector('.testimonial-wrapper');
+        const prevButton = document.querySelector('.carousel-button.prev');
+        const nextButton = document.querySelector('.carousel-button.next');
+        let currentIndex = 0;
+        const totalItems = document.querySelectorAll('.testimonial-item').length;
+
+        function updateCarousel() {
+            const itemWidth = document.querySelector('.testimonial-item').offsetWidth + 30; // Ширина элемента + margin
+            carouselWrapper.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+        }
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : totalItems - 1;
+            updateCarousel();
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex < totalItems - 1) ? currentIndex + 1 : 0;
+            updateCarousel();
+        });
+
+        // Адаптация карусели при изменении размера окна
+        window.addEventListener('resize', updateCarousel);
+        // Инициализация карусели при загрузке страницы
+        updateCarousel(); 
+    </script>
+
+</body>
+</html>
